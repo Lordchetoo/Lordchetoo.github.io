@@ -110,6 +110,7 @@ section{padding:88px 0}
 .strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin}
 .strip figure{flex:0 0 min(84%,620px);margin:0;scroll-snap-align:start}
 .strip.plans figure{flex-basis:min(84%,460px)}
+.strip.tall figure{flex-basis:min(62%,300px)}.strip.tall img{aspect-ratio:9/16}
 .strip.plans img{background:#fff;padding:10px;object-fit:contain}
 .strip.plans figure:only-child{flex-basis:min(100%,520px)}.strip.plans figure:only-child img{aspect-ratio:2/3}
 .strip img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:4px;cursor:zoom-in;background:#000}
@@ -317,12 +318,14 @@ const P=[
   text:['Proyecto en curso: reconstruir en una sola escena los edificios históricos del centro (SCADTA, Intendencia Fluvial, Aduana, iglesia de San Nicolás) con su trazado real de calles, a partir de fotografías actuales y vista satelital.'],
   note:'Aclaración: los modelos base se generaron con ayuda de IA. Yo dirijo el proyecto, comparo cada edificio con sus fotos reales y estoy aprendiendo Blender para modelarlos y refinarlos por mi cuenta.',
   meta:[['Herramientas','Blender, IA']],
-  gal:[{h:'Avance',items:[['bl1','Trazado de calles del centro y el río'],['bl2','Edificio SCADTA'],['bl3','Edificio de la Aduana'],['bl4','Intendencia Fluvial'],['bl5','Interior de la iglesia de San Nicolás']]}]}
+  gal:[{h:'La ciudad',items:[['bl1','Trazado de calles del centro y el río'],['bl2','Edificio SCADTA'],['bl3','Edificio de la Aduana'],['bl4','Intendencia Fluvial']]},
+       {h:'Edificio SCADTA',tall:1,items:[['bl_sc_esq','Esquina con la torre curva'],['bl_sc_corte','Corte por el patio interior'],['bl_sc_patio','Patio visto desde arriba']]},
+       {h:'Iglesia de San Nicolás',items:[['bl_sn_aerea','Vista aérea con la manzana'],['bl_sn_plaza','Fachada desde la plaza'],['bl_sn_sur','Fachada y costado sur'],['bl5','Nave central'],['bl_sn_lateral','Nave lateral'],['bl_sn_presb','Presbiterio y cimborrio']]}]}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const src=k=>`img/${k}.jpg`;
 document.getElementById('indice').innerHTML=P.map(p=>`<a href="#${p.id}"><img loading="lazy" src="${src(p.thumb)}" alt=""><span>${esc(p.t)}<small>${esc(p.when)}</small></span></a>`).join('');
-const gal=(g,pi,gi)=>`<div class="gal"><h3>${esc(g.h)}</h3>${g.sub?`<p class="sub">${esc(g.sub)}</p>`:''}<div class="strip${g.plans?' plans':''}" id="s${pi}-${gi}">${g.items.map(([k,c])=>`<figure><img loading="lazy" src="${src(k)}" alt="${esc(c)}" data-cap="${esc(c)}"><figcaption>${esc(c)}</figcaption></figure>`).join('')}</div>${g.items.length>1?`<div class="gnav"><button data-s="s${pi}-${gi}" data-d="-1" aria-label="Anterior">‹</button><button data-s="s${pi}-${gi}" data-d="1" aria-label="Siguiente">›</button></div>`:''}</div>`;
+const gal=(g,pi,gi)=>`<div class="gal"><h3>${esc(g.h)}</h3>${g.sub?`<p class="sub">${esc(g.sub)}</p>`:''}<div class="strip${g.plans?' plans':''}${g.tall?' tall':''}" id="s${pi}-${gi}">${g.items.map(([k,c])=>`<figure><img loading="lazy" src="${src(k)}" alt="${esc(c)}" data-cap="${esc(c)}"><figcaption>${esc(c)}</figcaption></figure>`).join('')}</div>${g.items.length>1?`<div class="gnav"><button data-s="s${pi}-${gi}" data-d="-1" aria-label="Anterior">‹</button><button data-s="s${pi}-${gi}" data-d="1" aria-label="Siguiente">›</button></div>`:''}</div>`;
 const render=(p,i)=>`
 <article class="proj${p.light?' light':''}" id="${p.id}">
  ${p.hero?`<div class="phero" style="background-image:url(${src(p.hero)});background-position:${p.heroPos||'center'}"><div class="wrap"><p class="when">${esc(p.when)}</p><h2>${esc(p.t)}</h2><p>${esc(p.heroCap||'')}</p></div></div>`:''}
