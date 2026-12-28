@@ -110,6 +110,7 @@ section{padding:88px 0}
 .strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin}
 .strip figure{flex:0 0 min(84%,620px);margin:0;scroll-snap-align:start}
 .strip.plans figure{flex-basis:min(84%,460px)}
+.strip.sheets figure{flex-basis:min(92%,980px)}.strip.sheets img{aspect-ratio:2835/2004;object-fit:contain;background:#fff}
 .strip.tall figure{flex-basis:min(62%,300px)}.strip.tall img{aspect-ratio:9/16}
 .strip.plans img{background:#fff;padding:10px;object-fit:contain}
 .strip.plans figure:only-child{flex-basis:min(100%,520px)}.strip.plans figure:only-child img{aspect-ratio:2/3}
@@ -307,8 +308,8 @@ const P=[
   meta:[['Curso','Diseño VII · Universidad del Atlántico'],['Docente','Arq. Lizeth Rodríguez Potes'],['Equipo','Con Sharoll Guerrero y Adilson Parra'],['Herramientas','AutoCAD 2024, modelado 3D y render'],['Entregable','Planta, cortes, fachadas, cubierta, sostenibilidad, renders y lámina']],
   link:['https://drive.google.com/drive/folders/1IFwk6ZxxJymeK47kg5ARTQGfvUQ-g-BB','Ver los planos completos en Google Drive'],
   gal:[{h:'Renders',items:[['vi_r01','Salón principal'],['vi_r02','Recepción'],['vi_r00','Coworking'],['vi_r10','Patio social'],['vi_r11','Salón social al aire libre'],['vi_r12','Salón social con pérgola']]},
-       {h:'Planos',plans:1,items:[['vi_planta','Planta arquitectónica, entre la calle 72 y la carrera 61B'],['vi_cortes','Cortes A-A\' y B-B\''],['vi_fachadas','Fachadas lateral y frontal'],['vi_cubierta','Planta de cubierta con bajantes de agua lluvia'],['vi_sostenibilidad','Sostenibilidad: captación y almacenamiento de agua lluvia']]},
-       {h:'Lámina',plans:1,items:[['vinas','Lámina de presentación del proyecto']]}]},
+       {h:'Planchas del proyecto',sub:'Las mismas planchas del código QR de la lámina. Toca una para verla en grande.',sheets:1,items:[['vi2_planta','Planta arquitectónica, entre la calle 72 y la carrera 61B'],['vi2_cortes','Cortes A-A\' y B-B\''],['vi2_fachadas','Fachadas lateral y frontal'],['vi2_cubierta','Planta de cubierta con bajantes de agua lluvia'],['vi2_sostenibilidad','Sostenibilidad: estudio pluviométrico y captación de agua lluvia']]}],
+  single:['vinas_lamina_hd','Lámina de presentación del proyecto (toca para ampliar)']},
  {id:'render-nocturno',n:'Práctica de render',t:'Vivienda de dos pisos, escena nocturna',when:'Práctica de render · nov. 2023',thumb:'noche',light:1,
   text:['Ejercicio de iluminación nocturna: luces de fachada, interiores encendidos, vegetación, personas y vehículos para dar escala.'],
   meta:[['Herramientas','Modelado 3D y render en Enscape'],['Año','2023']],
@@ -325,7 +326,7 @@ const P=[
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const src=k=>`img/${k}.jpg`;
 document.getElementById('indice').innerHTML=P.map(p=>`<a href="#${p.id}"><img loading="lazy" src="${src(p.thumb)}" alt=""><span>${esc(p.t)}<small>${esc(p.when)}</small></span></a>`).join('');
-const gal=(g,pi,gi)=>`<div class="gal"><h3>${esc(g.h)}</h3>${g.sub?`<p class="sub">${esc(g.sub)}</p>`:''}<div class="strip${g.plans?' plans':''}${g.tall?' tall':''}" id="s${pi}-${gi}">${g.items.map(([k,c])=>`<figure><img loading="lazy" src="${src(k)}" alt="${esc(c)}" data-cap="${esc(c)}"><figcaption>${esc(c)}</figcaption></figure>`).join('')}</div>${g.items.length>1?`<div class="gnav"><button data-s="s${pi}-${gi}" data-d="-1" aria-label="Anterior">‹</button><button data-s="s${pi}-${gi}" data-d="1" aria-label="Siguiente">›</button></div>`:''}</div>`;
+const gal=(g,pi,gi)=>`<div class="gal"><h3>${esc(g.h)}</h3>${g.sub?`<p class="sub">${esc(g.sub)}</p>`:''}<div class="strip${g.plans?' plans':''}${g.tall?' tall':''}${g.sheets?' sheets':''}" id="s${pi}-${gi}">${g.items.map(([k,c])=>`<figure><img loading="lazy" src="${src(k)}" alt="${esc(c)}" data-cap="${esc(c)}"><figcaption>${esc(c)}</figcaption></figure>`).join('')}</div>${g.items.length>1?`<div class="gnav"><button data-s="s${pi}-${gi}" data-d="-1" aria-label="Anterior">‹</button><button data-s="s${pi}-${gi}" data-d="1" aria-label="Siguiente">›</button></div>`:''}</div>`;
 const render=(p,i)=>`
 <article class="proj${p.light?' light':''}" id="${p.id}">
  ${p.hero?`<div class="phero" style="background-image:url(${src(p.hero)});background-position:${p.heroPos||'center'}"><div class="wrap"><p class="when">${esc(p.when)}</p><h2>${esc(p.t)}</h2><p>${esc(p.heroCap||'')}</p></div></div>`:''}
@@ -341,7 +342,7 @@ const render=(p,i)=>`
     ${p.copo?`<div class="copo small" data-copo><div class="bubble">${esc(p.copo)}</div></div>`:''}
    </div>
   </div>
-  ${p.single?`<figure class="single" style="max-width:${p.id==='casa-vinas'?'560px':p.id==='patrimonio'?'680px':'100%'};margin:36px 0 0"><img loading="lazy" src="${src(p.single[0])}" alt="${esc(p.single[1])}" data-cap="${esc(p.single[1])}"><figcaption style="font-size:14px;opacity:.8;margin-top:8px">${esc(p.single[1])}</figcaption></figure>`:''}
+  ${p.single?`<figure class="single" style="max-width:${p.id==='casa-vinas'?'900px':p.id==='patrimonio'?'680px':'100%'};margin:36px 0 0"><img loading="lazy" src="${src(p.single[0])}" alt="${esc(p.single[1])}" data-cap="${esc(p.single[1])}"><figcaption style="font-size:14px;opacity:.8;margin-top:8px">${esc(p.single[1])}</figcaption></figure>`:''}
   ${(p.gal||[]).map((g,gi)=>gal(g,i,gi)).join('')}
  </div></section>
 </article>`;
