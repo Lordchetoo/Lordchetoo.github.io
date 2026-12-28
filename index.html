@@ -72,6 +72,12 @@ section{padding:88px 0}
 .facts dt{color:var(--ice);font-weight:600}
 .facts dd{margin:0}
 .lead{font-size:18px;color:var(--bone)}
+.csa{display:flex;gap:18px;align-items:center;margin-top:22px;padding:16px 18px;border-radius:10px;background:var(--bone);color:#1d2230}
+.csa img{width:120px;flex:none}
+.csa p{margin:6px 0 0;font-size:14px}
+.csa-links{display:flex;flex-wrap:wrap;gap:6px 16px}
+.csa-links a{color:#BE1522;font-weight:600;padding:6px 0}
+@media(max-width:520px){.csa{flex-direction:column;align-items:flex-start}}
 .award{margin-top:22px;padding:16px 18px;border-left:3px solid var(--amber);background:rgba(227,161,59,.08);font-size:15px}
 
 /* índice */
@@ -204,6 +210,12 @@ body.noscroll #arriba{display:none}
       <h2>Arquitecto junior: diseño, modelado, render y patrimonio</h2>
       <p class="lead" style="margin-top:22px">Arquitecto graduado de la Universidad del Atlántico en diciembre de 2026. Mi proyecto de grado fue un plan de mejoramiento integral de barrio en San Nicolás del Norte (Suan, Atlántico), modelado en Revit y presentado con renders.</p>
       <p>Desde 2025 trabajo en la Corporación Sección Áurea en levantamientos, digitalización de planos y documentación de inmuebles patrimoniales de Barranquilla ante el Ministerio de Cultura. Dirijo LC Studio ARQ, mi estudio y canal de divulgación de arquitectura.</p>
+      <div class="csa">
+        <img src="img/logo_csa.png" alt="Corporación Sección Áurea">
+        <div><b>Hago parte de la Corporación Sección Áurea</b>
+        <p>Organización sin ánimo de lucro que defiende la memoria del patrimonio de Barranquilla. Ahí trabajo como auxiliar de digitalización y dibujante.</p>
+        <p class="csa-links"><a href="https://www.instagram.com/seccionaureabaq/" target="_blank" rel="noopener">Instagram @seccionaureabaq</a><a href="https://seccionaurea.org" target="_blank" rel="noopener">seccionaurea.org</a></p></div>
+      </div>
       <div class="award">Primer puesto del Taller Vertical de la universidad con la propuesta para la entrada principal por la Cra. 51B.</div>
     </div>
     <dl class="facts">
@@ -242,6 +254,8 @@ body.noscroll #arriba{display:none}
         <a href="mailto:sgutierrezlc@gmail.com"><small>Correo</small>sgutierrezlc@gmail.com</a>
         <a href="mailto:sgutierrez@seccionaurea.org"><small>Correo Corporación Sección Áurea</small>sgutierrez@seccionaurea.org</a>
         <a href="https://www.instagram.com/lcstudio.arq/" target="_blank" rel="noopener"><small>Instagram</small>@lcstudio.arq</a>
+        <a href="https://www.instagram.com/seccionaureabaq/" target="_blank" rel="noopener"><small>Instagram Corporación Sección Áurea</small>@seccionaureabaq</a>
+        <a href="https://seccionaurea.org" target="_blank" rel="noopener"><small>Web Corporación Sección Áurea</small>seccionaurea.org</a>
       </div>
     </div>
     <div class="copo small" id="copo-fin"><div class="bubble">Eso es todo por ahora. Sergio sigue sumando proyectos, así que vuelve pronto.</div></div>
@@ -281,7 +295,8 @@ const P=[
  {id:'patrimonio',n:'Patrimonio',t:'Documentación de inmuebles de interés cultural',when:'Corporación Sección Áurea · 2025 – 2026',light:1,thumb:'ficha',
   copo:'Antes de tocar un edificio patrimonial hay que contar, con fotos y fichas, cómo está hoy.',
   text:['En la Corporación Sección Áurea preparo los documentos que exige el Ministerio de Cultura para intervenir inmuebles patrimoniales de Barranquilla, como el Hotel Majestic y viviendas del barrio El Prado.','Mi parte: levantamiento en sitio, digitalización de planos en AutoCAD, fichas de estado actual con registro fotográfico, memorias descriptivas y atención de las observaciones del Ministerio.'],
-  meta:[['Lugar','Barranquilla, Colombia'],['Herramientas','AutoCAD, Excel, Word, fotografía']],
+  meta:[['Lugar','Barranquilla, Colombia'],['Cargo','Auxiliar de digitalización y dibujante'],['Herramientas','AutoCAD, Excel, Word, fotografía']],
+  link:['https://www.instagram.com/seccionaureabaq/','Ver la Corporación en Instagram'],
   single:['ficha','Ficha de levantamiento fotográfico de fachada: estado actual y localización en planta (extracto).'],
   gal:[{h:'En sitio',sub:'Fotografías del equipo de la Corporación Sección Áurea.',items:[['csa1','Registro de fachada'],['csa2','Detalle de elementos patrimoniales']]}]},
  {id:'el-prado',n:'Vivienda en El Prado',t:'Vivienda patrimonial en El Prado',when:'Corporación Sección Áurea · abr. – ago. 2026',hero:'k50_hero',thumb:'k50_hero',
