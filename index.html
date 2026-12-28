@@ -129,8 +129,24 @@ footer{padding:28px 0;border-top:1px solid var(--line);font-size:13px;color:var(
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
 footer img{height:34px;width:auto}
 
+/* ventana de proyecto */
+body.noscroll{overflow:hidden}
+#modal{position:fixed;inset:0;z-index:40;background:var(--navy);overflow-y:auto;overscroll-behavior:contain}
+#modal[hidden]{display:none}
+.mbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;height:60px;padding:0 12px;background:rgba(10,14,25,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.mbar span{flex:1;text-align:center;font-family:'Cormorant Garamond',serif;font-size:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mbar button{min-height:44px;min-width:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--bone);font:600 14px Montserrat,sans-serif;cursor:pointer}
+.mbar button:focus-visible{outline:3px solid var(--amber)}
+#modal .proj{border-top:0}
+#modal section{padding-top:36px}
+#modal .phero{height:min(62vh,620px)}
+.mnext{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;padding-top:8px;padding-bottom:72px}
+#arriba{position:fixed;right:26px;bottom:90px;z-index:30;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(10,14,25,.85);color:var(--bone);font-size:20px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s}
+#arriba.on{opacity:1;pointer-events:auto}
+body.noscroll #arriba{display:none}
+
 /* visor */
-#visor{position:fixed;inset:0;z-index:50;background:rgba(5,7,12,.95);display:none;align-items:center;justify-content:center;padding:16px}
+#visor{position:fixed;inset:0;z-index:60;background:rgba(5,7,12,.95);display:none;align-items:center;justify-content:center;padding:16px}
 #visor.on{display:flex}
 #visor img{max-width:100%;max-height:86vh;object-fit:contain}
 #visor p{position:absolute;left:16px;right:72px;bottom:12px;font-size:14px;color:var(--mute);margin:0}
@@ -201,11 +217,15 @@ footer img{height:34px;width:auto}
   <div class="wrap">
     <p class="when">Proyectos</p>
     <h2>Ocho trabajos, del barrio al detalle</h2>
+    <p style="margin-top:12px;color:var(--mute)">Toca un proyecto para abrirlo.</p>
     <div class="index" id="indice"></div>
   </div>
 </section>
 
-<div id="lista"></div>
+<div id="modal" role="dialog" aria-modal="true" aria-label="Proyecto" hidden>
+  <div class="mbar"><button id="mvolver" type="button">‹ Proyectos</button><span id="mtit"></span><button id="mcerrar" type="button" aria-label="Cerrar">✕</button></div>
+  <div id="mbody"></div>
+</div>
 
 <section class="contact" id="contacto">
   <div class="wrap cols">
@@ -230,6 +250,7 @@ footer img{height:34px;width:auto}
   <div class="wrap"><img src="img/logo.png" alt="LC Studio Arquitectura"><span>© 2026 Sergio Gutiérrez Navarro · LC Studio ARQ</span></div>
 </footer>
 
+<button id="arriba" type="button" aria-label="Volver arriba">↑</button>
 <a class="wa-float" href="https://wa.me/573202268003?text=Hola%20Sergio%2C%20vi%20tu%20portafolio" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.7 2.6 4.1 3.6 1.5.7 2.1.7 2.9.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.2-.2z"/></svg></a>
 
 <div id="visor" role="dialog" aria-modal="true" aria-label="Imagen ampliada">
@@ -296,7 +317,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const src=k=>`img/${k}.jpg`;
 document.getElementById('indice').innerHTML=P.map(p=>`<a href="#${p.id}"><img loading="lazy" src="${src(p.thumb)}" alt=""><span>${esc(p.t)}<small>${esc(p.when)}</small></span></a>`).join('');
 const gal=(g,pi,gi)=>`<div class="gal"><h3>${esc(g.h)}</h3>${g.sub?`<p class="sub">${esc(g.sub)}</p>`:''}<div class="strip${g.plans?' plans':''}" id="s${pi}-${gi}">${g.items.map(([k,c])=>`<figure><img loading="lazy" src="${src(k)}" alt="${esc(c)}" data-cap="${esc(c)}"><figcaption>${esc(c)}</figcaption></figure>`).join('')}</div>${g.items.length>1?`<div class="gnav"><button data-s="s${pi}-${gi}" data-d="-1" aria-label="Anterior">‹</button><button data-s="s${pi}-${gi}" data-d="1" aria-label="Siguiente">›</button></div>`:''}</div>`;
-document.getElementById('lista').innerHTML=P.map((p,i)=>`
+const render=(p,i)=>`
 <article class="proj${p.light?' light':''}" id="${p.id}">
  ${p.hero?`<div class="phero" style="background-image:url(${src(p.hero)})"><div class="wrap"><p class="when">${esc(p.when)}</p><h2>${esc(p.t)}</h2><p>${esc(p.heroCap||'')}</p></div></div>`:''}
  <section><div class="wrap">
@@ -313,11 +334,35 @@ document.getElementById('lista').innerHTML=P.map((p,i)=>`
   ${p.single?`<figure class="single" style="max-width:${p.id==='casa-vinas'?'560px':p.id==='patrimonio'?'680px':'100%'};margin:36px 0 0"><img loading="lazy" src="${src(p.single[0])}" alt="${esc(p.single[1])}" data-cap="${esc(p.single[1])}"><figcaption style="font-size:14px;opacity:.8;margin-top:8px">${esc(p.single[1])}</figcaption></figure>`:''}
   ${(p.gal||[]).map((g,gi)=>gal(g,i,gi)).join('')}
  </div></section>
-</article>`).join('');
+</article>`;
 
 // narrador
 const style='arcilla';
-document.querySelectorAll('.copo').forEach((el,i)=>el.insertAdjacentHTML('afterbegin',copoSVG(style,{mood:i%2?'feliz':'habla'})));
+const copos=root=>root.querySelectorAll('.copo').forEach((el,i)=>{if(!el.querySelector('svg'))el.insertAdjacentHTML('afterbegin',copoSVG(style,{mood:i%2?'feliz':'habla'}))});
+copos(document);
+
+// ventana de proyecto
+const M=document.getElementById('modal'),MB=document.getElementById('mbody'),MT=document.getElementById('mtit');
+let last=null;
+const open=id=>{
+  const i=P.findIndex(p=>p.id===id); if(i<0){shut();return;}
+  const p=P[i],n=P[(i+1)%P.length];
+  MB.innerHTML=render(p,i)+`<div class="mnext wrap"><a class="btn" href="#proyectos">‹ Ver todos los proyectos</a><a class="btn main" href="#${n.id}">Siguiente: ${esc(n.n)} ›</a></div>`;
+  copos(MB); MT.textContent=p.n;
+  if(M.hidden){last=document.activeElement;M.hidden=false;document.body.classList.add('noscroll');}
+  M.scrollTop=0; document.getElementById('mcerrar').focus({preventScroll:true});
+};
+const shut=()=>{if(M.hidden)return;M.hidden=true;MB.innerHTML='';document.body.classList.remove('noscroll');if(last)last.focus({preventScroll:true});};
+const route=()=>{const h=location.hash.slice(1);if(P.some(p=>p.id===h))open(h);else shut();};
+addEventListener('hashchange',route); route();
+const salir=()=>{shut();history.replaceState(null,'','#proyectos');document.getElementById('proyectos').scrollIntoView();};
+document.getElementById('mcerrar').onclick=salir;
+document.getElementById('mvolver').onclick=salir;
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!M.hidden&&!V.classList.contains('on'))salir();});
+// volver arriba
+const up=document.getElementById('arriba');
+addEventListener('scroll',()=>up.classList.toggle('on',scrollY>700),{passive:true});
+up.onclick=()=>scrollTo({top:0,behavior:'smooth'});
 
 // galerías
 document.addEventListener('click',e=>{
