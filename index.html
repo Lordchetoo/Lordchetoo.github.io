@@ -111,6 +111,7 @@ section{padding:88px 0}
 .strip figure{flex:0 0 min(84%,620px);margin:0;scroll-snap-align:start}
 .strip.plans figure{flex-basis:min(84%,460px)}
 .strip.plans img{background:#fff;padding:10px;object-fit:contain}
+.strip.plans figure:only-child{flex-basis:min(100%,520px)}.strip.plans figure:only-child img{aspect-ratio:2/3}
 .strip img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:4px;cursor:zoom-in;background:#000}
 .strip figcaption{font-size:14px;opacity:.8;margin-top:8px}
 .gnav{display:flex;gap:8px;justify-content:flex-end;margin-top:4px}
@@ -297,11 +298,16 @@ const P=[
   text:['Encargo pagado para el proyecto de grado de un compañero. El diseño es de él; yo hice todo el modelo 3D desde cero, el paisajismo, el mobiliario y el recorrido en video.'],
   meta:[['Mi parte','Modelado 3D, render y animación'],['Herramientas','Revit, Enscape']],
   gal:[{h:'Recorrido',items:[['pq1','Vista general de la alameda'],['pq2','Alameda con usuarios'],['pq3','Plazoleta de juegos'],['pq4','Sendero peatonal']]}]},
- {id:'casa-vinas',n:'Casa Viñas',t:'Casa Viñas, salón de eventos',when:'Diseño VII · ene. 2024',thumb:'vinas',
-  copo:'Una casa art déco que se vuelve salón de eventos, sin perder lo que la hace especial.',
-  text:['Barrio Bellavista, Barranquilla. Propuesta para convertir una casa de valor arquitectónico en un salón de eventos, respetando la tipología art déco original. El programa suma salón principal, patio y salones sociales al aire libre, recepción y coworking.'],
-  meta:[['Curso','Diseño VII · Universidad del Atlántico'],['Equipo','Con Sharoll Guerrero y Adilson Parra'],['Entregable','Planta, cortes, fachadas, renders y lámina']],
-  single:['vinas','Lámina del proyecto']},
+ {id:'casa-vinas',n:'Casa Viñas',t:'Casa Viñas, salón de eventos',when:'Diseño VII · nov. 2023',hero:'vi_noche',heroPos:'center 85%',thumb:'vi_noche',
+  heroCap:'Fachada de la casa de noche, con el jardín y el sendero de acceso.',
+  copo:'Una casa art déco que se vuelve salón de eventos, sin perder lo que la hace especial. Y hasta recoge la lluvia para regar su jardín.',
+  text:['Barrio Bellavista, Barranquilla. Propuesta para convertir una casa de valor arquitectónico en un salón de eventos, respetando la tipología art déco original. El programa suma salón principal, patio y salones sociales al aire libre, recepción y coworking.','Estrategia de sostenibilidad: el agua lluvia se recoge en las cubiertas, se guarda en cisternas y se sube a un tanque elevado para regar las zonas verdes en los meses secos, a partir de los datos de lluvia del IDEAM (1981–2010).'],
+  stats:[['614,1 m²','de zonas verdes con riego'],['326,53 m²','de cubierta que capta lluvia'],['0,92 m³','de agua por riego']],
+  meta:[['Curso','Diseño VII · Universidad del Atlántico'],['Docente','Arq. Lizeth Rodríguez Potes'],['Equipo','Con Sharoll Guerrero y Adilson Parra'],['Herramientas','AutoCAD 2024, modelado 3D y render'],['Entregable','Planta, cortes, fachadas, cubierta, sostenibilidad, renders y lámina']],
+  link:['https://drive.google.com/drive/folders/1IFwk6ZxxJymeK47kg5ARTQGfvUQ-g-BB','Ver los planos completos en Google Drive'],
+  gal:[{h:'Renders',items:[['vi_r01','Salón principal'],['vi_r02','Recepción'],['vi_r00','Coworking'],['vi_r10','Patio social'],['vi_r11','Salón social al aire libre'],['vi_r12','Salón social con pérgola']]},
+       {h:'Planos',plans:1,items:[['vi_planta','Planta arquitectónica, entre la calle 72 y la carrera 61B'],['vi_cortes','Cortes A-A\' y B-B\''],['vi_fachadas','Fachadas lateral y frontal'],['vi_cubierta','Planta de cubierta con bajantes de agua lluvia'],['vi_sostenibilidad','Sostenibilidad: captación y almacenamiento de agua lluvia']]},
+       {h:'Lámina',plans:1,items:[['vinas','Lámina de presentación del proyecto']]}]},
  {id:'render-nocturno',n:'Práctica de render',t:'Vivienda de dos pisos, escena nocturna',when:'Práctica de render · nov. 2023',thumb:'noche',light:1,
   text:['Ejercicio de iluminación nocturna: luces de fachada, interiores encendidos, vegetación, personas y vehículos para dar escala.'],
   meta:[['Herramientas','Modelado 3D y render en Enscape'],['Año','2023']],
@@ -319,7 +325,7 @@ document.getElementById('indice').innerHTML=P.map(p=>`<a href="#${p.id}"><img lo
 const gal=(g,pi,gi)=>`<div class="gal"><h3>${esc(g.h)}</h3>${g.sub?`<p class="sub">${esc(g.sub)}</p>`:''}<div class="strip${g.plans?' plans':''}" id="s${pi}-${gi}">${g.items.map(([k,c])=>`<figure><img loading="lazy" src="${src(k)}" alt="${esc(c)}" data-cap="${esc(c)}"><figcaption>${esc(c)}</figcaption></figure>`).join('')}</div>${g.items.length>1?`<div class="gnav"><button data-s="s${pi}-${gi}" data-d="-1" aria-label="Anterior">‹</button><button data-s="s${pi}-${gi}" data-d="1" aria-label="Siguiente">›</button></div>`:''}</div>`;
 const render=(p,i)=>`
 <article class="proj${p.light?' light':''}" id="${p.id}">
- ${p.hero?`<div class="phero" style="background-image:url(${src(p.hero)})"><div class="wrap"><p class="when">${esc(p.when)}</p><h2>${esc(p.t)}</h2><p>${esc(p.heroCap||'')}</p></div></div>`:''}
+ ${p.hero?`<div class="phero" style="background-image:url(${src(p.hero)});background-position:${p.heroPos||'center'}"><div class="wrap"><p class="when">${esc(p.when)}</p><h2>${esc(p.t)}</h2><p>${esc(p.heroCap||'')}</p></div></div>`:''}
  <section><div class="wrap">
   ${p.hero?'':`<p class="when">${esc(p.when)}</p><h2>${esc(p.t)}</h2>`}
   <div class="pbody" style="margin-top:${p.hero?0:28}px">
@@ -328,6 +334,7 @@ const render=(p,i)=>`
     ${p.note?`<div class="note">${esc(p.note)}</div>`:''}
    </div>
    <div><dl class="meta">${p.meta.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>
+    ${p.link?`<p style="margin-top:18px"><a class="btn" href="${p.link[0]}" target="_blank" rel="noopener">${esc(p.link[1])} ›</a></p>`:''}
     ${p.copo?`<div class="copo small" data-copo><div class="bubble">${esc(p.copo)}</div></div>`:''}
    </div>
   </div>
